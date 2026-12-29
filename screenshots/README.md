@@ -1,33 +1,13 @@
-# 📸 لقطات الشاشة - Screenshots
+# Gold price forecasting · Screens and plots
 
-هذا المجلد يحتوي على لقطات الشاشة للمشروع لإظهار واجهة المستخدم والنتائج.
+| Image | What it shows |
+| --- | --- |
+| [Forecast form](main-interface.png) | The forecast horizon and price chart in the Arabic web interface. |
+| [Daily results](prediction-results.png) | Estimates by date and gold purity. |
+| [Model evaluation](price-chart.png) | Observed and predicted prices plotted against time. |
+| [Learning curves](model-accuracy.png) | Loss on the training and validation sets. |
+| [Notebook capture](api-response.png) | A second capture of the loss plots. The original filename is retained. |
 
-## 📋 قائمة الصور المطلوبة:
+## دليل الصور
 
-### 1. الواجهة الرئيسية
-- `main-interface.png` - الصفحة الرئيسية
-- `input-form.png` - نموذج إدخال البيانات
-
-### 2. النتائج
-- `prediction-results.png` - نتائج التنبؤ
-- `price-chart.png` - الرسم البياني
-- `price-cards.png` - بطاقات الأسعار
-
-### 3. الميزات التقنية
-- `api-response.png` - استجابة API
-- `model-accuracy.png` - دقة النموذج
-- `system-architecture.png` - هيكل النظام
-
-## 🎯 كيفية إضافة الصور:
-
-1. **شغل النظام** واخذ لقطات شاشة
-2. **احفظ الصور** في هذا المجلد
-3. **حدث README.md** لإضافة الصور
-4. **ارفع على GitHub** مع الصور
-
-## 📐 مواصفات الصور المفضلة:
-
-- **الدقة**: 1920x1080 أو أعلى
-- **التنسيق**: PNG للوضوح
-- **الحجم**: أقل من 2MB لكل صورة
-- **الجودة**: عالية ووضحة
+تعرِض أول صورتين واجهة التنبؤ وبطاقات النتائج اليومية. يوضّح الرسم الثالث الفرق بين الأسعار الفعلية والمتوقعة على بيانات التقييم. تعرض الصورتان الأخيرتان منحنيات التدريب والتحقق. ملف `api-response.png` يعرض رسمًا من الدفتر، ولا يحتوي على استجابة JSON.

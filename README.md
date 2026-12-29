@@ -2,6 +2,12 @@
 
 Explore historical gold prices in a [Jupyter notebook](1_notebooks/Gold_Price_Forecasting.ipynb) and request multi-day forecasts from a [Flask API](api/app.py). The notebook and [historical dataset](data/Gold_Data.csv) are the starting point for studying the model. The [screenshots](screenshots/README.md) show how the web interface presents the results.
 
+![CNN-1D evaluation plot beside the Arabic gold price forecast interface](docs/previews/forecast.webp)
+
+[Compare actual and predicted prices](screenshots/price-chart.png) · [Open the forecast interface](screenshots/main-interface.png)
+
+The plot compares the model with historical observations. The interface shows a separate example forecast.
+
 ## Try a three-day forecast
 
 Use a Python 3.10 virtual environment. From the repository root, install the dependencies and start the [local launcher](run.py).
@@ -55,19 +61,19 @@ The API accepts 1 to 30 days. For a comparison with observed prices, record the 
 ### 📊 نتائج التنبؤ التفاعلية
 <div align="center">
 <img src="screenshots/prediction-results.png" alt="نتائج التنبؤ" width="800"/>
-<p><em>عرض شامل للتوقعات مع رسوم بيانية تفاعلية وبطاقات مفصلة</em></p>
+<p><em>توقعات يومية مفصلة لكل يوم في فترة التنبؤ</em></p>
 </div>
 
 ### 📈 الرسم البياني المتقدم
 <div align="center">
 <img src="screenshots/price-chart.png" alt="الرسم البياني" width="600"/>
-<p><em>مخطط بياني تفاعلي يوضح اتجاه أسعار الذهب المتوقعة</em></p>
+<p><em>مقارنة بين أسعار الذهب الفعلية والقيم التي تنبأ بها النموذج على بيانات التقييم</em></p>
 </div>
 
-### 🔧 استجابة API المتقدمة
+### 📉 منحنيات التدريب والتحقق
 <div align="center">
-<img src="screenshots/api-response.png" alt="استجابة API" width="700"/>
-<p><em>API RESTful احترافي مع استجابات JSON منظمة ومفصلة</em></p>
+<img src="screenshots/api-response.png" alt="منحنيات الخسارة أثناء التدريب والتحقق" width="700"/>
+<p><em>تغيّر الخسارة أثناء التدريب والتحقق عبر دورات تدريب النموذج</em></p>
 </div>
 
 ---
@@ -173,7 +179,7 @@ graph LR
 
 ### 📈 **مؤشرات الأداء**
 
-<img src="screenshots/model-accuracy.png" alt="دقة النموذج" width="600"/>
+<img src="screenshots/model-accuracy.png" alt="منحنيات التدريب والتحقق" width="600"/>
 
 | 📏 المقياس | 🎯 القيمة | 📈 التفسير | 🏅 المستوى |
 |------------|-----------|------------|-----------|
