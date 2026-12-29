@@ -1,4 +1,28 @@
-# 🏆 نظام التنبؤ بأسعار الذهب - Gold Price Prediction System
+# Gold price forecasting with Python and Keras
+
+Explore historical gold prices in a [Jupyter notebook](1_notebooks/Gold_Price_Forecasting.ipynb) and request multi-day forecasts from a [Flask API](api/app.py). The notebook and [historical dataset](data/Gold_Data.csv) are the starting point for studying the model. The [screenshots](screenshots/README.md) show how the web interface presents the results.
+
+## Try a three-day forecast
+
+Use a Python 3.10 virtual environment. From the repository root, install the dependencies and start the [local launcher](run.py).
+
+```sh
+python -m pip install -r requirements.txt
+python run.py
+```
+
+In a second terminal, check that `model_loaded` and `scalers_loaded` are both `true` before requesting a forecast. The service needs internet access to retrieve current market data.
+
+```sh
+curl http://127.0.0.1:5000/health
+curl -X POST http://127.0.0.1:5000/predict \
+  -H 'Content-Type: application/json' \
+  -d '{"days":3}'
+```
+
+The API accepts 1 to 30 days. For a comparison with observed prices, record the forecast date and horizon before collecting the actual values. The reported R² of 0.999 measures fit on the evaluation data. It does not tell you how often the next price will move in the predicted direction.
+
+## 🏆 نظام التنبؤ بأسعار الذهب
 
 <div align="center">
 
@@ -12,9 +36,9 @@
 [![Code Quality](https://img.shields.io/badge/Code%20Quality-A+-brightgreen.svg)](https://github.com/khalilalkhwolani/gold-price-prediction)
 [![Production Ready](https://img.shields.io/badge/Production-Ready-success.svg)](https://github.com/khalilalkhwolani/gold-price-prediction)
 
-**🚀 نظام متكامل للتنبؤ بأسعار الذهب باستخدام الذكاء الاصطناعي مع دقة 99.9%**
+**استكشاف السلاسل الزمنية لأسعار الذهب باستخدام بايثون والتعلم العميق**
 
-[📊 عرض مباشر](#-معاينة-النظام) • [🚀 تجربة سريعة](#-التثبيت-والتشغيل-السريع) • [📈 النتائج](#-دقة-النموذج) • [🤝 المساهمة](#-المساهمة) • [🎬 عرض توضيحي](DEMO.md)
+[📊 عرض مباشر](#-معاينة-النظام) • [🚀 تجربة سريعة](#-التثبيت-والتشغيل-السريع) • [📈 النتائج](#-تقييم-النموذج) • [🤝 المساهمة](#-التطوير-والمساهمة) • [🎬 عرض توضيحي](screenshots/README.md)
 
 </div>
 
@@ -50,15 +74,15 @@
 
 ## 🎯 نظرة عامة
 
-هذا النظام هو **حل متكامل وشامل** للتنبؤ بأسعار الذهب باستخدام تقنيات الذكاء الاصطناعي المتقدمة. تم تطويره باستخدام أحدث التقنيات في مجال التعلم الآلي وهندسة البرمجيات لتقديم توقعات دقيقة وموثوقة لأسعار الذهب.
+هذا النظام هو **حل متكامل وشامل** للتنبؤ بأسعار الذهب باستخدام تقنيات الذكاء الاصطناعي المتقدمة. تم تطويره باستخدام أحدث التقنيات في مجال التعلم الآلي وهندسة البرمجيات لدراسة حركة أسعار الذهب.
 
 ### 🎖️ **المميزات الأساسية:**
-- 🤖 **دقة استثنائية**: 99.9% باستخدام نموذج CNN-1D المتطور
+- 🤖 **نموذج التنبؤ** يعتمد على شبكة CNN-1D
 - 💰 **حسابات شاملة**: جميع العيارات والعملات المحلية
 - 🌐 **بيانات حية**: تحديث فوري من مصادر موثوقة
 - 🎨 **واجهة احترافية**: تصميم متجاوب وسهل الاستخدام
 - 🔒 **أمان متقدم**: حماية شاملة ومعالجة أخطاء متطورة
-- 🚀 **جاهز للإنتاج**: معايير الصناعة وأفضل الممارسات
+- 🚀 **التشغيل المحلي** عبر خادم Flask
 
 ---
 
@@ -69,7 +93,7 @@
 <td width="50%">
 
 ### 🧠 **الذكاء الاصطناعي**
-- نموذج CNN-1D عالي الدقة
+- نموذج CNN-1D للسلاسل الزمنية
 - 18 ميزة مهندسة متقدمة
 - تدريب على 6000+ يوم من البيانات
 - تحديث تلقائي للتوقعات
@@ -118,7 +142,7 @@
 ```mermaid
 graph LR
     A[📊 بيانات تاريخية<br/>6000+ يوم] --> B[🔧 هندسة الميزات<br/>18 ميزة متقدمة]
-    B --> C[🤖 نموذج CNN-1D<br/>دقة 99.9%]
+    B --> C[🤖 نموذج CNN-1D]
     C --> D[📈 التنبؤ<br/>1-30 يوم]
     D --> E[💱 تحويل العملات<br/>SAR & YER]
     E --> F[🎨 عرض النتائج<br/>واجهة تفاعلية]
@@ -133,7 +157,9 @@ graph LR
 
 ---
 
-## 📊 دقة النموذج المتفوقة
+## 📊 تقييم النموذج
+
+القيم أدناه من تجربة المشروع. يصف معامل التحديد R² مدى ملاءمة النموذج للبيانات التي قُيّم عليها. لا يقيس نسبة الأيام التي أصاب فيها اتجاه السعر ولا يضمن أداء التوقعات المستقبلية.
 
 <div align="center">
 
@@ -153,7 +179,7 @@ graph LR
 |------------|-----------|------------|-----------|
 | **MAE** | **$22.50** | متوسط الخطأ المطلق | ممتاز |
 | **RMSE** | **$31.90** | جذر متوسط مربع الخطأ | ممتاز |
-| **R²** | **0.999** | معامل التحديد (دقة 99.9%) | استثنائي |
+| **R²** | **0.999** | معامل التحديد | على بيانات التقييم |
 | **وقت الاستجابة** | **< 5 ثواني** | سرعة التنبؤ | فائق |
 
 </div>
@@ -460,11 +486,9 @@ make deploy-prep    # تحضير للنشر
 
 | الملف | الوصف | الرابط |
 |-------|--------|--------|
-| 🎬 **عرض توضيحي** | أمثلة عملية وسيناريوهات الاستخدام | [DEMO.md](DEMO.md) |
+| 🎬 **عرض توضيحي** | أمثلة عملية وسيناريوهات الاستخدام | [screenshots/README.md](screenshots/README.md) |
 | 🤝 **دليل المساهمة** | كيفية المساهمة في تطوير المشروع | [CONTRIBUTING.md](CONTRIBUTING.md) |
 | 📋 **سجل التغييرات** | تاريخ الإصدارات والتحديثات | [CHANGELOG.md](CHANGELOG.md) |
-| 📊 **إحصائيات المشروع** | معلومات تفصيلية عن الأداء | [PROJECT_STATS.md](PROJECT_STATS.md) |
-| 🚀 **دليل النشر** | خطوات رفع المشروع على GitHub | [GITHUB_UPLOAD_GUIDE.md](GITHUB_UPLOAD_GUIDE.md) |
 
 ---
 
@@ -502,7 +526,7 @@ make deploy-prep    # تحضير للنشر
 [![Fully Tested](https://img.shields.io/badge/Testing-92%25%20Coverage-brightgreen.svg)](https://github.com/khalilalkhwolani/gold-price-prediction)
 
 ### 📈 **مؤشرات النجاح**
-- 🎯 **دقة 99.9%** في التنبؤات
+- مقارنة نماذج التنبؤ باستخدام MAE وRMSE وR²
 - ⚡ **استجابة < 5 ثواني**
 - 🛡️ **أمان متقدم** مع حماية شاملة
 - 🧪 **92% تغطية اختبارات**
