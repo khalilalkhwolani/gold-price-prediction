@@ -42,7 +42,7 @@ class DevelopmentConfig(Config):
 class ProductionConfig(Config):
     """إعدادات الإنتاج"""
     DEBUG = False
-    HOST = '0.0.0.0'
+    HOST = '127.0.0.1'
     LOG_LEVEL = 'WARNING'
     RATE_LIMIT_PER_MINUTE = 5
 

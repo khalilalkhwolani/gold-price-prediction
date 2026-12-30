@@ -92,9 +92,10 @@ class ModelManager:
     def load_components(self):
         """تحميل النموذج والمكونات"""
         try:
-            model_path = os.getenv('MODEL_PATH', 'models/best_gold_model.keras')
-            scaler_x_path = os.getenv('SCALER_X_PATH', 'models/scaler_X.pkl')
-            scaler_y_path = os.getenv('SCALER_Y_PATH', 'models/scaler_y.pkl')
+            model_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'models')
+            model_path = os.getenv('MODEL_PATH', os.path.join(model_dir, 'best_gold_model.keras'))
+            scaler_x_path = os.getenv('SCALER_X_PATH', os.path.join(model_dir, 'scaler_X.pkl'))
+            scaler_y_path = os.getenv('SCALER_Y_PATH', os.path.join(model_dir, 'scaler_y.pkl'))
             
             self.model = tf.keras.models.load_model(model_path)
             self.scaler_X = joblib.load(scaler_x_path)
